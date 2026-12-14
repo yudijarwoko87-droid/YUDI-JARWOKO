@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuis Menulis Puisi – Kelas X TKR</title>
+<style>
+  :root {
+    --bg: #e8f5ff;
+    --card: #ffffff;
+    --ink: #1f2a44;
+    --muted: #5b6785;
+    --blue: #3d8bfd;
+    --blue-dark: #2a6fd6;
+    --sun: #ffd23f;
+    --ok: #2fb36b;
+    --ok-bg: #dff7ea;
+    --no: #ef5350;
+    --no-bg: #ffe5e4;
+    --line: #cfe3f7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+  }
+  .app { width: 100%; max-width: 560px; }
+  .top {
+    background: var(--sun);
+    border-radius: 18px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+  }
+  .top h1 { margin: 0; font-size: 1.15rem; }
+  .top p { margin: 2px 0 0; font-size: .9rem; }
+  .card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 20px 18px;
+    border: 2px solid var(--line);
+  }
+  .progress-row { display: flex; justify-content: space-between; font-size: .9rem; color: var(--muted); margin-bottom: 6px; }
+  .bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--blue); border-radius: 99px; transition: width .3s; }
+  .question { font-size: 1.1rem; font-weight: 700; margin: 0 0 16px; }
+  .options { display: grid; gap: 10px; }
+  .opt {
+    display: flex; gap: 12px; align-items: flex-start;
+    width: 100%; text-align: left;
+    background: #f5faff; color: var(--ink);
+    border: 2px solid var(--line); border-radius: 14px;
+    padding: 12px 14px; font: inherit; cursor: pointer;
+    min-height: 52px;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--blue); }
+  .opt:focus-visible, .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .opt .letter {
+    flex: none; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--blue); color: #fff; font-weight: 700;
+    display: grid; place-items: center; font-size: .9rem;
+  }
+  .opt:disabled { cursor: default; }
+  .opt.benar { background: var(--ok-bg); border-color: var(--ok); }
+  .opt.benar .letter { background: var(--ok); }
+  .opt.salah { background: var(--no-bg); border-color: var(--no); }
+  .opt.salah .letter { background: var(--no); }
+  .opt.redup { opacity: .55; }
+  .feedback { margin-top: 16px; border-radius: 14px; padding: 12px 14px; display: none; }
+  .feedback.show { display: block; }
+  .feedback.benar { background: var(--ok-bg); border-left: 6px solid var(--ok); }
+  .feedback.salah { background: var(--no-bg); border-left: 6px solid var(--no); }
+  .feedback strong { display: block; margin-bottom: 2px; }
+  .btn {
+    display: block; width: 100%; margin-top: 16px;
+    background: var(--blue); color: #fff; border: 0; border-radius: 14px;
+    padding: 14px; font: inherit; font-weight: 700; cursor: pointer; min-height: 52px;
+  }
+  .btn:hover { background: var(--blue-dark); }
+  .hidden { display: none !important; }
+  .result { text-align: center; }
+  .score {
+    width: 150px; height: 150px; margin: 6px auto 14px; border-radius: 50%;
+    background: var(--sun); display: grid; place-content: center;
+  }
+  .score b { font-size: 2.8rem; line-height: 1; }
+  .score small { font-size: .9rem; }
+  .result h2 { margin: 0 0 6px; }
+  .result p { margin: 0; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <h1>Kuis Menulis Puisi</h1>
+    <p>Kelas X TKR · 10 soal pilihan ganda</p>
+  </header>
+
+  <section class="card" id="quiz">
+    <div class="progress-row"><span id="nomor">Soal 1 dari 10</span><span id="skorMini">Benar: 0</span></div>
+    <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+    <p class="question" id="pertanyaan"></p>
+    <div class="options" id="opsi"></div>
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+    <button class="btn hidden" id="lanjut" type="button">Lanjut</button>
+  </section>
+
+  <section class="card result hidden" id="hasil">
+    <div class="score"><b id="skorAngka">0</b><small>dari 10</small></div>
+    <h2 id="judulHasil"></h2>
+    <p id="pesanHasil"></p>
+    <button class="btn" id="ulangi" type="button">Ulangi</button>
+  </section>
+</main>
+
+<script>
+(function () {
+  var soal = [
+    {
+      t: "Pilihan kata yang dipakai penyair untuk mengungkapkan perasaan dan gagasan dalam puisi disebut ...",
+      o: ["Diksi", "Rima", "Bait", "Tipografi"],
+      b: 0,
+      p: "Diksi adalah pilihan kata. Penyair memilih kata yang tepat agar perasaan dan gambaran dalam puisi terasa hidup."
+    },
+    {
+      t: "Sekelompok baris dalam puisi yang dipisahkan oleh spasi kosong disebut ...",
+      o: ["Larik", "Judul", "Bait", "Majas"],
+      b: 2,
+      p: "Bait adalah kumpulan baris (larik) dalam puisi. Satu baris saja disebut larik."
+    },
+    {
+      t: "Persamaan bunyi di akhir baris puisi, misalnya “malam – diam”, disebut ...",
+      o: ["Diksi", "Rima", "Imajinasi", "Amanat"],
+      b: 1,
+      p: "Rima adalah persamaan bunyi. Rima membuat puisi enak dibaca dan terdengar indah."
+    },
+    {
+      t: "Kalimat “Bulan tersenyum di atas atap bengkel” memakai majas ...",
+      o: ["Simile", "Hiperbola", "Ironi", "Personifikasi"],
+      b: 3,
+      p: "Bulan diberi sifat manusia, yaitu bisa tersenyum. Majas yang memberi sifat manusia pada benda mati disebut personifikasi."
+    },
+    {
+      t: "Langkah pertama yang tepat sebelum menulis puisi adalah ...",
+      o: ["Menentukan tema atau ide", "Menulis judul yang panjang", "Mencari rima sebanyak-banyaknya", "Membaca puisi di depan kelas"],
+      b: 0,
+      p: "Tema atau ide menjadi arah tulisan. Setelah itu baru memilih diksi, menyusun baris, dan membuat bait."
+    },
+    {
+      t: "Baris “Deru mesin membangunkan pagi” membuat pembaca seolah mendengar suara. Ini disebut citraan ...",
+      o: ["Penglihatan", "Penciuman", "Pendengaran", "Perabaan"],
+      b: 2,
+      p: "Kata “deru” menggambarkan suara. Citraan yang mengajak pembaca membayangkan suara disebut citraan pendengaran."
+    },
+    {
+      t: "Kalimat “Semangatnya bagai api yang tak pernah padam” memakai majas ...",
+      o: ["Metafora", "Simile", "Personifikasi", "Litotes"],
+      b: 1,
+      p: "Simile membandingkan dua hal secara langsung dengan kata pembanding seperti: bagai, seperti, laksana, atau bak."
+    },
+    {
+      t: "Tata letak dan bentuk tulisan puisi di halaman, seperti panjang baris dan jarak antarbait, disebut ...",
+      o: ["Rima", "Diksi", "Tema", "Tipografi"],
+      b: 3,
+      p: "Tipografi adalah susunan visual puisi di halaman. Tata letak yang unik dapat menambah kesan pada puisi."
+    },
+    {
+      t: "Setelah selesai menulis draf puisi, langkah yang sebaiknya dilakukan adalah ...",
+      o: ["Langsung mengumpulkan", "Menghapus semua baris", "Membaca ulang dan memperbaiki (revisi)", "Menyalin puisi orang lain"],
+      b: 2,
+      p: "Membaca ulang membantu kita menemukan kata yang kurang tepat, rima yang janggal, atau baris yang bisa diperindah."
+    },
+    {
+      t: "Pesan atau nasihat yang ingin disampaikan penyair kepada pembaca lewat puisinya disebut ...",
+      o: ["Tema", "Amanat", "Rima", "Larik"],
+      b: 1,
+      p: "Amanat adalah pesan dalam puisi. Tema adalah pokok isi puisi, sedangkan amanat adalah pesan yang bisa kita ambil darinya."
+    }
+  ];
+
+  var huruf = ["A", "B", "C", "D"];
+  var i = 0, benar = 0, terjawab = false;
+
+  var el = function (id) { return document.getElementById(id); };
+  var kuis = el("quiz"), hasil = el("hasil");
+
+  function tampil() {
+    var s = soal[i];
+    terjawab = false;
+    el("nomor").textContent = "Soal " + (i + 1) + " dari " + soal.length;
+    el("skorMini").textContent = "Benar: " + benar;
+    el("bar").style.width = (i / soal.length * 100) + "%";
+    el("pertanyaan").textContent = s.t;
+    el("feedback").className = "feedback";
+    el("feedback").textContent = "";
+    el("lanjut").className = "btn hidden";
+    el("lanjut").textContent = (i === soal.length - 1) ? "Lihat skor" : "Lanjut";
+
+    var wadah = el("opsi");
+    wadah.innerHTML = "";
+    s.o.forEach(function (teks, n) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      var l = document.createElement("span");
+      l.className = "letter";
+      l.textContent = huruf[n];
+      var t = document.createElement("span");
+      t.textContent = teks;
+      b.appendChild(l);
+      b.appendChild(t);
+      b.addEventListener("click", function () { jawab(n); });
+      wadah.appendChild(b);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function jawab(n) {
+    if (terjawab) return;
+    terjawab = true;
+    var s = soal[i];
+    var tombol = el("opsi").children;
+    var tepat = (n === s.b);
+    if (tepat) benar++;
+
+    for (var k = 0; k < tombol.length; k++) {
+      tombol[k].disabled = true;
+      if (k === s.b) tombol[k].classList.add("benar");
+      else if (k === n) tombol[k].classList.add("salah");
+      else tombol[k].classList.add("redup");
+    }
+
+    var fb = el("feedback");
+    fb.className = "feedback show " + (tepat ? "benar" : "salah");
+    var judul = document.createElement("strong");
+    judul.textContent = tepat ? "✓ Benar!" : "✗ Belum tepat. Jawaban yang benar: " + huruf[s.b] + ". " + s.o[s.b];
+    var isi = document.createElement("span");
+    isi.textContent = s.p;
+    fb.appendChild(judul);
+    fb.appendChild(isi);
+
+    el("skorMini").textContent = "Benar: " + benar;
+    el("bar").style.width = ((i + 1) / soal.length * 100) + "%";
+    el("lanjut").className = "btn";
+    el("lanjut").focus();
+  }
+
+  function selesai() {
+    kuis.classList.add("hidden");
+    hasil.classList.remove("hidden");
+    el("skorAngka").textContent = benar;
+    var judul, pesan;
+    if (benar >= 9) { judul = "Luar biasa!"; pesan = "Kamu sudah paham teori menulis puisi. Saatnya menulis puisimu sendiri!"; }
+    else if (benar >= 7) { judul = "Bagus sekali!"; pesan = "Pemahamanmu sudah baik. Baca lagi penjelasan soal yang salah, lalu coba ulangi."; }
+    else if (benar >= 5) { judul = "Lumayan, terus berlatih!"; pesan = "Ulangi kuis ini dan perhatikan penjelasan di setiap soal."; }
+    else { judul = "Jangan menyerah!"; pesan = "Baca lagi materi menulis puisi, lalu coba kuis ini sekali lagi."; }
+    el("judulHasil").textContent = judul;
+    el("pesanHasil").textContent = pesan;
+    el("ulangi").focus();
+  }
+
+  el("lanjut").addEventListener("click", function () {
+    i++;
+    if (i >= soal.length) selesai(); else tampil();
+  });
+
+  el("ulangi").addEventListener("click", function () {
+    i = 0; benar = 0;
+    hasil.classList.add("hidden");
+    kuis.classList.remove("hidden");
+    tampil();
+  });
+
+  tampil();
+})();
+</script>
+</body>
+</html>
