@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bengkel Negosiasi</title>
+<meta name="claude:search" content="Game kuis edukasi Bahasa Indonesia tentang struktur teks negosiasi untuk siswa kelas X TKR (Teknik Kendaraan Ringan). Siswa membaca dialog di bengkel dan menunjuk bagian teks: orientasi, pengajuan, penawaran, persetujuan, penutup. Ada skor, bonus beruntun, petunjuk, dan ulasan jawaban. Tampilan bertema bengkel dengan warna kuning peringatan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#e8eaec;--surface:#fff;--text:#16191c;--muted:#59616a;--line:#cfd3d8;--accent:#ffc400;--accent-ink:#16191c;--ok:#1e7a3c;--bad:#b42318;--c0:#2f6fed;--c1:#13875a;--c2:#d9730d;--c3:#8453d6;--c4:#5b6770;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121416;--surface:#1c2024;--text:#eef0f2;--muted:#9aa3ab;--line:#33393f;--ok:#4cc38a;--bad:#ff8a80;--c0:#6e9bff;--c1:#41c995;--c2:#ffa54d;--c3:#b394f5;--c4:#98a5af;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121416;--surface:#1c2024;--text:#eef0f2;--muted:#9aa3ab;--line:#33393f;--ok:#4cc38a;--bad:#ff8a80;--c0:#6e9bff;--c1:#41c995;--c2:#ffa54d;--c3:#b394f5;--c4:#98a5af;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.1;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+.stripe{height:10px;background:repeating-linear-gradient(-45deg,var(--accent) 0 14px,#16191c 14px 28px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0}
+.brand{font:700 22px "Barlow Condensed",sans-serif}
+.odo{display:flex;gap:2px;font:700 22px "Barlow Condensed",sans-serif}
+.odo span{background:#16191c;color:var(--accent);padding:1px 7px;border-radius:3px;min-width:20px;text-align:center}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0}
+.hero h1{font-size:clamp(40px,10vw,64px)}
+.hero p{color:var(--muted);margin:10px 0 18px;max-width:52ch}
+.btn{font:600 17px Barlow,sans-serif;border:2px solid var(--text);background:var(--surface);color:var(--text);padding:11px 18px;border-radius:8px;cursor:pointer;min-height:44px}
+.btn.main{background:var(--accent);color:var(--accent-ink);border-color:#16191c}
+.btn:focus-visible{outline:3px solid var(--c0);outline-offset:2px}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.part{border-left:6px solid var(--c);padding:6px 0 6px 14px;margin:14px 0}
+.part h3{font-size:24px}.part p{margin:4px 0;color:var(--muted)}
+.part em{color:var(--text);font-style:normal;font-weight:600}
+.scene{color:var(--muted);font-size:15px;margin:0 0 10px}
+.chat{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.b{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.b small{display:block;color:var(--muted);font-weight:600;font-size:13px}
+.b.cur{background:var(--surface);border:2px solid var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.tag{display:inline-block;margin-top:6px;font:600 14px Barlow,sans-serif;padding:1px 9px;border-radius:99px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:10px 12px;font:600 16px Barlow,sans-serif;cursor:pointer;min-height:48px;border-left:6px solid var(--c)}
+.opt:hover:not(:disabled){border-color:var(--text);border-left-color:var(--c)}
+.opt:focus-visible{outline:3px solid var(--c0);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.gone{opacity:.3;text-decoration:line-through}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--surface))}
+.fb{margin-top:12px;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.fb b.ok{color:var(--ok)}.fb b.no{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stats div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+.stats strong{display:block;font:700 30px "Barlow Condensed",sans-serif}
+.rev{border-top:1px solid var(--line);padding:10px 0;font-size:16px}
+.meta{color:var(--muted);font-size:14px}
+@media (max-width:520px){.opts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <div class="top"><div class="brand">Bengkel Negosiasi</div><div class="odo" id="odo" aria-label="Skor"></div></div>
+  <div id="app"></div>
+</div>
+<script>
+const P=[
+{n:"Orientasi",d:"Pembukaan. Kedua pihak saling menyapa, memperkenalkan diri, dan menyebut keperluan awal.",c:"Ada salam, sapaan, atau perkenalan.",ex:"Selamat pagi, Pak. Saya Rudi, mau tanya soal servis."},
+{n:"Pengajuan",d:"Salah satu pihak (biasanya pembeli atau pelanggan) menyampaikan permintaan atau keinginannya.",c:"Memakai kata ingin, mau, butuh, atau menanyakan ketersediaan.",ex:"Saya ingin ganti kampas rem. Apakah ada stok?"},
+{n:"Penawaran",d:"Tawar-menawar harga atau syarat sampai kedua pihak menemukan titik tengah.",c:"Ada harga, tawaran, tawar balik, atau kata kalau ... bagaimana?",ex:"Kalau Rp850.000 sudah dengan ongkos pasang, bagaimana?"},
+{n:"Persetujuan",d:"Kedua pihak menyatakan setuju dan sepakat pada harga atau syarat akhir.",c:"Ada kata baik, setuju, sepakat, deal.",ex:"Baik, Pak, saya setuju dengan harga itu."},
+{n:"Penutup",d:"Mengakhiri negosiasi dengan ucapan terima kasih dan tindak lanjut.",c:"Ada terima kasih, salam penutup, atau kabar langkah berikutnya.",ex:"Terima kasih, Pak. Mobilnya selesai dua jam lagi."}];
+const T=[
+{t:"Servis rem Avanza",s:"Pak Rudi membawa mobilnya ke bengkel untuk mengganti kampas rem.",L:[
+["Pak Rudi","Selamat pagi, Pak. Saya Rudi, pemilik Avanza ini. Kata teman, servis rem di sini bagus.",0],
+["Pak Rudi","Saya ingin ganti kampas rem depan dan belakang. Apakah bisa dikerjakan hari ini?",1],
+["Mekanik","Bisa, Pak. Kampas rem original harganya Rp600.000, ongkos pasang Rp150.000.",2],
+["Pak Rudi","Wah, agak mahal. Kalau totalnya Rp600.000 dengan kampas merek lokal, bagaimana?",2],
+["Mekanik","Kalau Rp650.000 dengan kampas bersertifikat SNI dan garansi tiga bulan, bagaimana, Pak?",2],
+["Pak Rudi","Baik, saya setuju Rp650.000 dengan garansi tiga bulan.",3],
+["Mekanik","Terima kasih, Pak. Silakan tunggu sekitar dua jam, nanti kami kabari kalau selesai.",4]]},
+{t:"Membeli aki mobil",s:"Dimas, siswa TKR, mencari aki untuk Agya milik ayahnya di toko suku cadang.",L:[
+["Dimas","Selamat sore, Pak. Saya Dimas dari SMK sebelah. Saya cari aki untuk mobil Agya ayah saya.",0],
+["Dimas","Saya mau beli aki ukuran 45 Ah. Apakah ada stok, Pak?",1],
+["Penjual","Ada, Dik. Aki bebas perawatan merek ini harganya Rp950.000.",2],
+["Dimas","Kalau Rp800.000 bisa, Pak? Saya bawa aki lama untuk ditukar.",2],
+["Penjual","Kalau tukar aki lama, saya beri Rp850.000, sudah termasuk pemasangan.",2],
+["Dimas","Baiklah, Pak. Saya sepakat Rp850.000 dengan pemasangan gratis.",3],
+["Penjual","Siap, Dik. Terima kasih sudah belanja di sini. Silakan ke kasir.",4]]},
+{t:"Ganti empat ban",s:"Bu Sari ingin mengganti ban mobilnya dengan anggaran terbatas.",L:[
+["Anto","Selamat pagi, Bu. Saya Anto, mekanik di sini. Katanya ban mobil Ibu mau diganti?",0],
+["Bu Sari","Betul, Mas. Saya ingin ganti keempat ban dengan harga terjangkau, paling banyak Rp3.200.000.",1],
+["Anto","Untuk ukuran 185/65 R15, satu ban Rp900.000. Jadi empat ban Rp3.600.000, Bu.",2],
+["Bu Sari","Terlalu mahal, Mas. Bagaimana kalau Rp3.200.000 untuk empat ban?",2],
+["Anto","Kalau Rp3.300.000 dengan balancing dan spooring gratis, bagaimana, Bu?",2],
+["Bu Sari","Baik, Mas. Kita sepakat Rp3.300.000 dengan balancing dan spooring gratis.",3],
+["Anto","Terima kasih, Bu. Mobil kami kerjakan sekarang, selesai sekitar satu jam.",4]]}];
+const N=T.reduce((a,x)=>a+x.L.length,0);
+let S;
+const $=id=>document.getElementById(id);
+const col=i=>`style="--c:var(--c${i})"`;
+function odo(){$("odo").innerHTML=String(S?S.score:0).padStart(4,"0").split("").map(d=>`<span>${d}</span>`).join("")}
+function start(){S={t:0,l:0,score:0,streak:0,done:false,hint:[],used:false,log:[],pick:null};odo();play()}
+function learn(){$("app").innerHTML=`<div class="card"><h2>Lima bagian teks negosiasi</h2><p class="meta">Urutan ini biasanya muncul dalam teks negosiasi. Bagian penawaran bisa berulang.</p>`+
+P.map((p,i)=>`<div class="part" ${col(i)}><h3>${p.n}</h3><p>${p.d}</p><p><em>Ciri:</em> ${p.c}</p><p><em>Contoh:</em> “${p.ex}”</p></div>`).join("")+
+`<div class="row"><button class="btn main" onclick="start()">Mulai main</button><button class="btn" onclick="home()">Kembali</button></div></div>`}
+function home(){S=null;odo();$("app").innerHTML=`<div class="card hero"><h1>Bengkel Negosiasi</h1><p>Baca percakapan di bengkel dan toko suku cadang. Tunjuk bagian teks negosiasi pada setiap kalimat yang disorot. Ada ${N} soal dari 3 teks.</p><div class="row"><button class="btn main" onclick="start()">Mulai main</button><button class="btn" onclick="learn()">Pelajari bagiannya dulu</button></div></div>`}
+function play(){
+ const t=T[S.t],ln=t.L[S.l],idx=T.slice(0,S.t).reduce((a,x)=>a+x.L.length,0)+S.l;
+ let h=`<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${idx}"><i style="width:${(idx+(S.done?1:0))/N*100}%"></i></div>`;
+ h+=`<div class="card"><h2>Teks ${S.t+1}: ${t.t}</h2><p class="scene">${t.s}</p><div class="chat">`;
+ for(let i=0;i<=S.l;i++){const x=t.L[i],cur=i===S.l&&!S.done;
+  h+=`<div class="b${cur?" cur":""}"><small>${x[0]}</small>${x[1]}${cur?"":`<br><span class="tag" ${col(x[2])}>${P[x[2]].n}</span>`}</div>`}
+ h+=`</div>`;
+ h+=`<div class="meta">Kalimat yang disorot termasuk bagian apa?</div><div class="opts">`+P.map((p,i)=>{
+  let c="";if(S.done){c=i===ln[2]?" ok":i===S.pick?" no":""}else if(S.hint.includes(i))c=" gone";
+  return `<button class="opt${c}" ${col(i)} ${S.done||S.hint.includes(i)?"disabled":""} onclick="ans(${i})">${p.n}</button>`}).join("")+`</div>`;
+ if(S.done){const ok=S.pick===ln[2];
+  h+=`<div class="fb" role="status"><b class="${ok?"ok":"no"}">${ok?"Tepat!":"Belum tepat."}</b> Kalimat ini adalah <b>${P[ln[2]].n}</b>. ${P[ln[2]].d} <span class="meta">Ciri: ${P[ln[2]].c}</span></div>
+  <div class="row" style="margin-top:12px"><button class="btn main" onclick="next()">${idx+1===N?"Lihat hasil":"Kalimat berikutnya"}</button></div>`}
+ else h+=`<div class="row" style="margin-top:12px"><button class="btn" ${S.used?"disabled":""} onclick="hint()">Petunjuk (-3 poin)</button><span class="meta" style="align-self:center">Beruntun: ${S.streak}</span></div>`;
+ $("app").innerHTML=h+`</div>`;odo()}
+function hint(){if(S.used||S.done)return;const r=T[S.t].L[S.l][2];const w=[0,1,2,3,4].filter(i=>i!==r).sort(()=>Math.random()-.5).slice(0,2);S.hint=w;S.used=true;S.score=Math.max(0,S.score-3);play()}
+function ans(i){if(S.done)return;const ln=T[S.t].L[S.l],ok=i===ln[2];S.pick=i;S.done=true;
+ if(ok){S.streak++;S.score+=10+(S.streak>=3?5:0)}else S.streak=0;
+ S.log.push({t:S.t,l:S.l,pick:i,ok});play()}
+function next(){const t=T[S.t];
+ if(S.l<t.L.length-1)S.l++;else if(S.t<T.length-1){S.t++;S.l=0}else return end();
+ S.done=false;S.hint=[];S.used=false;S.pick=null;play();window.scrollTo(0,0)}
+function end(){const r=S.log.filter(x=>x.ok).length,pct=Math.round(r/N*100),w=S.log.filter(x=>!x.ok);
+ const msg=pct>=85?"Mekanik handal! Kamu sudah paham struktur teks negosiasi.":pct>=60?"Bagus, tinggal rapikan beberapa bagian.":"Pelajari lagi lima bagiannya, lalu coba main sekali lagi.";
+ $("app").innerHTML=`<div class="card"><h2>Hasil permainan</h2><p>${msg}</p><div class="stats"><div><strong>${S.score}</strong>skor</div><div><strong>${r}/${N}</strong>benar</div><div><strong>${pct}%</strong>ketepatan</div></div>`+
+ (w.length?`<h3>Perlu diulang</h3>`+w.map(x=>{const q=T[x.t].L[x.l];return `<div class="rev">“${q[1]}”<br><span class="meta">Jawabanmu: ${P[x.pick].n}. Yang benar: <b>${P[q[2]].n}</b>.</span></div>`}).join(""):`<p>Semua jawaban benar.</p>`)+
+ `<div class="row" style="margin-top:14px"><button class="btn main" onclick="start()">Main lagi</button><button class="btn" onclick="learn()">Pelajari bagiannya</button></div></div>`;odo()}
+home();
+</script>
+</body>
+</html>
